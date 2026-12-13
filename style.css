@@ -148,14 +148,12 @@ section[id] {
 }
 
 .brand-logo {
-  width: 44px;
-  height: 44px;
-  max-width: 44px;
-  max-height: 44px;
+  width: 46px;
+  height: 46px;
+  max-width: 46px;
+  max-height: 46px;
   object-fit: contain;
   flex-shrink: 0;
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
 }
 
 .brand-text {
@@ -1173,13 +1171,12 @@ section[id] {
 }
 
 .footer-logo {
-  width: 40px;
-  height: 40px;
-  max-width: 40px;
-  max-height: 40px;
+  width: 42px;
+  height: 42px;
+  max-width: 42px;
+  max-height: 42px;
   object-fit: contain;
   flex-shrink: 0;
-  border-radius: 10px;
 }
 
 .footer-brand-text {
