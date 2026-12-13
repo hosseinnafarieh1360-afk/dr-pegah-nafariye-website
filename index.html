@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="وب‌سایت رسمی دکتر پگاه نفریه — دکتری تخصصی روان‌شناسی و مدرس دانشگاه، روان‌شناس بالینی، کودک و بازی‌درمانگر" />
+  <meta name="description" content="وب‌سایت رسمی دکتر پگاه نفریه — دکتری تخصصی روان‌شناسی و مدرس دانشگاه؛ روان‌شناس بالینی، کودک و بازی‌درمانگر، مدرس کارگاه‌های فرزندپروری، خودآگاهی و سواد عاطفی." />
+  <meta name="theme-color" content="#1F5C5B" />
   <title>دکتر پگاه نفریه | دکتری تخصصی روان‌شناسی و مدرس دانشگاه</title>
+
+  <!-- Favicon & App Icon -->
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="alternate icon" type="image/webp" href="profile.webp" />
+  <link rel="apple-touch-icon" href="profile.webp" />
 
   <!-- Vazirmatn Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
   <!-- Subtle Background Ambient Shapes -->
@@ -20,18 +27,25 @@
     <span class="ambient-blob blob-2"></span>
   </div>
 
-  <!-- Navigation -->
+  <!-- Navigation Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="صفحه اصلی دکتر پگاه نفریه">
-        <span class="brand-mark" aria-hidden="true">پ ن</span>
+        <img src="logo.svg" alt="لوگوی رسمی دکتر پگاه نفریه" class="brand-logo" width="44" height="44" />
         <span class="brand-text">
           <strong>دکتر پگاه نفریه</strong>
-          <small>روان‌شناسی بالینی و کودک</small>
+          <small>دکتری تخصصی روان‌شناسی</small>
         </span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="باز کردن منو">
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="باز کردن منو"
+      >
         <span></span>
         <span></span>
         <span></span>
@@ -56,7 +70,7 @@
         <div class="hero-content">
           <div class="credential-badge">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
             </svg>
             <span>عضو سازمان نظام روان‌شناسی و مشاوره ایران (شماره نظام: ۱۵۴۲۹۶۷)</span>
           </div>
@@ -65,15 +79,15 @@
           <p class="hero-subtitle">دکتری تخصصی روان‌شناسی و مدرس دانشگاه</p>
 
           <p class="hero-lead">
-            ایجاد فضای امن، علمی و بدون قضاوت برای رشد هیجانی کودکان، توانمندسازی والدین و ارتقای آگاهی روان‌شناختی در بستر آموزش‌های تخصصی و دانشگاهی.
+            ایجاد فضایی امن، علمی و بدون قضاوت برای رشد هیجانی کودکان، توانمندسازی والدین و ارتقای سواد عاطفی در بستر کارگاه‌های تخصصی و آموزش‌های دانشگاهی.
           </p>
 
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary">
               <span>ارتباط و اطلاع از دوره‌ها</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 12H5"/>
-                <path d="M12 19l-7-7 7-7"/>
+                <path d="M19 12H5" />
+                <path d="M12 19l-7-7 7-7" />
               </svg>
             </a>
             <a href="#research" class="btn btn-secondary">مشاهده مقالات علمی</a>
@@ -97,26 +111,29 @@
             <div class="portrait-ring" aria-hidden="true"></div>
             <div class="portrait-box" id="portraitBox">
               <img
-                src="profile.jpg"
-                alt="تصویر دکتر پگاه نفریه - دکتری تخصصی روان‌شناسی و مدرس دانشگاه"
+                src="profile.webp"
+                alt="پرتره رسمی دکتر پگاه نفریه — دکتری تخصصی روان‌شناسی و مدرس دانشگاه"
                 class="portrait-img"
-                onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
+                id="heroPortraitImg"
+                width="768"
+                height="1024"
+                fetchpriority="high"
               />
-              <div class="portrait-fallback" id="portraitFallback" style="display: none;">
+              <div class="portrait-fallback" id="portraitFallback" hidden>
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
                 </svg>
                 <span>دکتر پگاه نفریه</span>
-                <small>تصویر پروفایل (profile.jpg)</small>
+                <small>دکتری تخصصی روان‌شناسی</small>
               </div>
             </div>
 
             <div class="floating-card">
               <div class="floating-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
                 </svg>
               </div>
               <div>
@@ -135,9 +152,9 @@
         <div class="status-alert" role="status">
           <div class="status-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="8" x2="12" y2="12"/>
-              <line x1="12" y1="16" x2="12.01" y2="16"/>
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
             </svg>
           </div>
           <div class="status-body">
@@ -208,7 +225,7 @@
           <span class="section-eyebrow">خدمات آموزشی و تخصصی</span>
           <h2 id="expertiseHeading" class="section-title">حوزه‌های تخصصی</h2>
           <p class="section-desc">
-            برای مشاهده جزئیات بیشتر هر حوزه، روی کارت مورد نظر کلیک کنید.
+            برای مطالعه جزئیات بیشتر درباره هر حوزه، روی کارت مورد نظر کلیک کنید.
           </p>
         </div>
 
@@ -216,9 +233,9 @@
           <article class="expertise-card" tabindex="0" role="button" aria-expanded="false">
             <div class="card-icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/>
-                <circle cx="9.5" cy="11.5" r="1"/>
-                <circle cx="14.5" cy="11.5" r="1"/>
+                <path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z" />
+                <circle cx="9.5" cy="11.5" r="1" />
+                <circle cx="14.5" cy="11.5" r="1" />
               </svg>
             </div>
             <h3>بازی‌درمانی و روان‌شناسی کودک</h3>
@@ -226,8 +243,10 @@
             <p class="card-summary">
               ارزیابی و تحلیل رفتار کودکان و به‌کارگیری بازی‌درمانی شناختی-رفتاری برای کاهش اضطراب و تقویت شایستگی اجتماعی.
             </p>
-            <div class="card-extra">
-              <span>تمرکز ویژه بر دنیای کودکان، درمان اختلالات اضطرابی و رفتاری خردسالان و تحلیل رفتارها و سکوت‌های کودکان از طریق زبان بازی.</span>
+            <div class="card-extra" aria-hidden="true">
+              <div class="card-extra-inner">
+                تمرکز ویژه بر دنیای کودکان، درمان اختلالات اضطرابی و رفتاری خردسالان و تحلیل رفتارها و سکوت‌های کودکان از طریق زبان بازی.
+              </div>
             </div>
             <span class="card-toggle-hint">مشاهده جزئیات</span>
           </article>
@@ -235,10 +254,10 @@
           <article class="expertise-card" tabindex="0" role="button" aria-expanded="false">
             <div class="card-icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </div>
             <h3>کارگاه‌های فرزندپروری و والد و کودک</h3>
@@ -246,8 +265,10 @@
             <p class="card-summary">
               آموزش اصول فرزندپروری آگاهانه، مرزگذاری سالم و بهبود کیفیت تعامل عاطفی میان والدین و فرزندان.
             </p>
-            <div class="card-extra">
-              <span>برگزاری کارگاه‌های کاربردی والد و کودک و همکاری در اجرای دوره‌های تخصصی «مادر و کودک» با معاونت فرهنگی و ورزشی شهرداری شهریار.</span>
+            <div class="card-extra" aria-hidden="true">
+              <div class="card-extra-inner">
+                برگزاری کارگاه‌های کاربردی والد و کودک و همکاری در اجرای دوره‌های تخصصی «مادر و کودک» با معاونت فرهنگی و ورزشی شهرداری شهریار.
+              </div>
             </div>
             <span class="card-toggle-hint">مشاهده جزئیات</span>
           </article>
@@ -255,8 +276,8 @@
           <article class="expertise-card" tabindex="0" role="button" aria-expanded="false">
             <div class="card-icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20h9"/>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
               </svg>
             </div>
             <h3>آموزش مهارت‌های زندگی و مدیریت افکار</h3>
@@ -264,8 +285,10 @@
             <p class="card-summary">
               تقویت خودآگاهی، سواد عاطفی و مهارت‌های تنظیم هیجان و بازسازی شناختی در مواجهه با چالش‌های روزمره.
             </p>
-            <div class="card-extra">
-              <span>یادگیری ابزارهای عملی برای مدیریت افکار مزاحم، تقویت سواد عاطفی، خودآگاهی و افزایش تاب‌آوری روانی.</span>
+            <div class="card-extra" aria-hidden="true">
+              <div class="card-extra-inner">
+                یادگیری ابزارهای عملی برای مدیریت افکار مزاحم، تقویت سواد عاطفی، خودآگاهی و افزایش تاب‌آوری روانی.
+              </div>
             </div>
             <span class="card-toggle-hint">مشاهده جزئیات</span>
           </article>
@@ -273,8 +296,8 @@
           <article class="expertise-card" tabindex="0" role="button" aria-expanded="false">
             <div class="card-icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
               </svg>
             </div>
             <h3>تدریس دانشگاهی و دوره‌های آموزشی</h3>
@@ -282,8 +305,10 @@
             <p class="card-summary">
               تدریس دروس تخصصی روان‌شناسی در دانشگاه و برگزاری دوره‌های جامع آموزشی از جمله «کلاس هامون».
             </p>
-            <div class="card-extra">
-              <span>ترکیب دانش آکادمیک و تجربه بالینی در قالب کلاس‌های ساختاریافته، دوره‌های گروهی و آموزش‌های همگانی.</span>
+            <div class="card-extra" aria-hidden="true">
+              <div class="card-extra-inner">
+                ترکیب دانش آکادمیک و تجربه بالینی در قالب کلاس‌های ساختاریافته، دوره‌های گروهی و آموزش‌های همگانی.
+              </div>
             </div>
             <span class="card-toggle-hint">مشاهده جزئیات</span>
           </article>
@@ -310,8 +335,8 @@
               <h3>اثربخشی بازی‌درمانی مبتنی بر رویکرد شناختی-رفتاری (CBPT) بر شایستگی اجتماعی و اضطراب کودکان</h3>
               <p class="research-venue">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                 </svg>
                 <span>منتشرشده در مجله علمی دانشگاه علوم پزشکی مشهد</span>
               </p>
@@ -322,11 +347,11 @@
             <div class="research-index" aria-hidden="true">۰۲</div>
             <div class="research-content">
               <span class="research-tag">پژوهش بالینی | نمایه مگ‌ایران (Magiran)</span>
-              <h3>اثربخشی درمان کوتاه‌مدت راه‌حل‌محور بر بهزیستی روان‌شناختی و کیفیت زندگی افراد بهبود یافته از کووید ۱۹</h3>
+              <h3>اثربخشی درمان کوتاه‌مدت راه‌حل‌محور بر بهزیستی روان‌شناختی و کیفیت زندگی افراد بهبودیافته از کووید ۱۹</h3>
               <p class="research-venue">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                 </svg>
                 <span>با همکاری فاطمه احمدوند، پگاه نفریه، فاطمه بهرامی و پارسا گودرزی</span>
               </p>
@@ -337,11 +362,11 @@
             <div class="research-index" aria-hidden="true">۰۳</div>
             <div class="research-content">
               <span class="research-tag">مقاله کنفرانسی | ۱۴۰۰</span>
-              <h3>اثر بخشی درمان راه حل محور بر خلق نوجوانان زندانی با نشانه‌های افسردگی در تهران</h3>
+              <h3>اثربخشی درمان راه‌حل‌محور بر خلق نوجوانان زندانی با نشانه‌های افسردگی در تهران</h3>
               <p class="research-venue">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                 </svg>
                 <span>یازدهمین کنفرانس ملی روان‌شناسی، علوم تربیتی و اجتماعی — نمایه‌شده در پایگاه علمی سیویلیکا (Civilica)</span>
               </p>
@@ -365,7 +390,13 @@
         <div class="gallery-grid">
           <figure class="gallery-card" tabindex="0" role="button" aria-label="بزرگ‌نمایی تصویر فضای تخصصی بازی‌درمانی">
             <div class="gallery-media">
-              <img src="images/office-play-therapy.jpg" alt="دکتر پگاه نفریه در دفتر کار تخصصی بازی‌درمانی به همراه ابزارهای بازی‌درمانی کودک" loading="lazy" />
+              <img
+                src="images/office-play-therapy.webp"
+                alt="دکتر پگاه نفریه در دفتر کار تخصصی بازی‌درمانی به همراه ابزارهای بازی‌درمانی کودک"
+                width="1200"
+                height="800"
+                loading="lazy"
+              />
             </div>
             <figcaption>
               <strong>فضای تخصصی بازی‌درمانی</strong>
@@ -375,7 +406,13 @@
 
           <figure class="gallery-card" tabindex="0" role="button" aria-label="بزرگ‌نمایی تصویر نشست تخصصی">
             <div class="gallery-media">
-              <img src="images/academic-conference.jpg" alt="حضور دکتر پگاه نفریه در نشست تخصصی و علمی" loading="lazy" />
+              <img
+                src="images/academic-conference.webp"
+                alt="حضور دکتر پگاه نفریه در نشست تخصصی و علمی حوزه روان‌شناسی"
+                width="900"
+                height="1100"
+                loading="lazy"
+              />
             </div>
             <figcaption>
               <strong>نشست‌ها و کارگروه‌های علمی</strong>
@@ -385,7 +422,13 @@
 
           <figure class="gallery-card" tabindex="0" role="button" aria-label="بزرگ‌نمایی تصویر مرکز همایش‌های دانشگاه">
             <div class="gallery-media">
-              <img src="images/university-symposium.jpg" alt="دکتر پگاه نفریه در محوطه مرکز همایش‌های دانشگاه" loading="lazy" />
+              <img
+                src="images/university-symposium.webp"
+                alt="دکتر پگاه نفریه در محوطه مرکز همایش‌های دانشگاه"
+                width="1200"
+                height="1400"
+                loading="lazy"
+              />
             </div>
             <figcaption>
               <strong>مرکز همایش‌های دانشگاه</strong>
@@ -405,25 +448,78 @@
       </div>
     </div>
 
-    <!-- Contact & Social Links Section -->
+    <!-- Contact & Smart Links Section -->
     <section class="section contact-section" id="contact" aria-labelledby="contactHeading">
       <div class="container">
         <div class="contact-wrapper">
           <div class="section-header">
-            <span class="section-eyebrow">مسیرهای ارتباطی</span>
+            <span class="section-eyebrow">مسیرهای ارتباطی مستقیم</span>
             <h2 id="contactHeading" class="section-title">ارتباط با من</h2>
             <p class="section-desc">
-              برای اطلاع از زمان‌بندی دوره‌های گروهی، کارگاه‌های آموزشی و کلاس‌ها از طریق راه‌های زیر در ارتباط باشید.
+              برای اطلاع از زمان‌بندی دوره‌های گروهی، کارگاه‌های آموزشی و هماهنگی با مرکز، از راه‌های مستقیم زیر استفاده کنید.
             </p>
           </div>
 
           <div class="contact-grid">
+            <!-- Mobile + WhatsApp + Telegram Card -->
+            <div class="contact-card contact-card-featured">
+              <div class="contact-card-head">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+                    <line x1="12" y1="18" x2="12.01" y2="18" />
+                  </svg>
+                </div>
+                <div class="contact-info">
+                  <span class="contact-label">تلفن همراه، واتساپ و تلگرام</span>
+                  <strong class="contact-value ltr-inline" dir="ltr">09199326678</strong>
+                </div>
+              </div>
+              <p class="contact-note">امکان تماس مستقیم یا ارسال پیام از طریق پیام‌رسان‌ها:</p>
+              <div class="smart-actions" role="group" aria-label="راه‌های ارتباط با شماره همراه">
+                <a href="tel:09199326678" class="smart-chip smart-call">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+                    <line x1="12" y1="18" x2="12.01" y2="18" />
+                  </svg>
+                  <span>تماس مستقیم</span>
+                </a>
+                <a href="https://wa.me/989199326678" target="_blank" rel="noopener noreferrer" class="smart-chip smart-whatsapp">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5L2 22l5.156-1.344c1.469.797 3.125 1.219 4.875 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422 0 .609.016.188.016.453-.078.703.547.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.109.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.25.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+                  </svg>
+                  <span>واتساپ</span>
+                </a>
+                <a href="https://t.me/+989199326678" target="_blank" rel="noopener noreferrer" class="smart-chip smart-telegram">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+                  </svg>
+                  <span>تلگرام</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Landline Office Card -->
+            <a href="tel:02165463332" class="contact-card contact-link">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-label">تلفن ثابت (دفتر / مرکز)</span>
+                <strong class="contact-value ltr-inline" dir="ltr">02165463332</strong>
+                <span class="contact-note">کلیک کنید تا تماس با خط ثابت برقرار شود</span>
+              </div>
+            </a>
+
+            <!-- Instagram Card -->
             <a href="https://www.instagram.com/drpegah_nafariye/" target="_blank" rel="noopener noreferrer" class="contact-card contact-link">
               <div class="contact-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
               </div>
               <div class="contact-info">
@@ -433,34 +529,18 @@
               </div>
             </a>
 
+            <!-- Location Card -->
             <div class="contact-card">
               <div class="contact-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
                 </svg>
               </div>
               <div class="contact-info">
                 <span class="contact-label">محل فعالیت</span>
                 <strong class="contact-value">مرکز اختلالات یادگیری خاص و خدمات روان‌شناسی یاقوت</strong>
                 <span class="contact-note">منطقه شهریار</span>
-              </div>
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-              </div>
-              <div class="contact-info">
-                <span class="contact-label">شماره‌های تماس</span>
-                <div class="phone-links" dir="ltr">
-                  <a href="tel:09199326678">09199326678</a>
-                  <span aria-hidden="true">|</span>
-                  <a href="tel:02165463332">65463332</a>
-                </div>
-                <span class="contact-note">پاسخگویی جهت دوره‌ها و هماهنگی مرکز</span>
               </div>
             </div>
           </div>
@@ -473,97 +553,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>دکتر پگاه نفریه</strong>
-        <span>دکتری تخصصی روان‌شناسی و مدرس دانشگاه | شماره نظام: ۱۵۴۲۹۶۷</span>
+        <img src="logo.svg" alt="لوگوی دکتر پگاه نفریه" class="footer-logo" width="40" height="40" />
+        <div class="footer-brand-text">
+          <strong>دکتر پگاه نفریه</strong>
+          <span>دکتری تخصصی روان‌شناسی و مدرس دانشگاه | شماره نظام: ۱۵۴۲۹۶۷</span>
+        </div>
       </div>
       <p class="footer-copy">© تمامی حقوق برای دکتر پگاه نفریه محفوظ است.</p>
     </div>
   </footer>
-
-  <script>
-    // Mobile navigation toggle
-    const navToggle = document.getElementById('navToggle');
-    const primaryNav = document.getElementById('primaryNav');
-
-    if (navToggle && primaryNav) {
-      navToggle.addEventListener('click', () => {
-        const isOpen = primaryNav.classList.toggle('is-open');
-        navToggle.classList.toggle('is-active', isOpen);
-        navToggle.setAttribute('aria-expanded', String(isOpen));
-      });
-
-      primaryNav.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          primaryNav.classList.remove('is-open');
-          navToggle.classList.remove('is-active');
-          navToggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
-    // Interactive expertise cards
-    document.querySelectorAll('.expertise-card').forEach((card) => {
-      const toggleCard = () => {
-        const expanded = card.classList.toggle('is-expanded');
-        card.setAttribute('aria-expanded', String(expanded));
-        const hint = card.querySelector('.card-toggle-hint');
-        if (hint) {
-          hint.textContent = expanded ? 'بستن جزئیات' : 'مشاهده جزئیات';
-        }
-      };
-
-      card.addEventListener('click', toggleCard);
-      card.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          toggleCard();
-        }
-      });
-    });
-
-    // Gallery lightbox
-    const lightbox = document.getElementById('galleryLightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    const lightboxClose = document.getElementById('lightboxClose');
-
-    const closeLightbox = () => {
-      if (!lightbox) return;
-      lightbox.hidden = true;
-      document.body.style.overflow = '';
-    };
-
-    document.querySelectorAll('.gallery-card').forEach((item) => {
-      const openItem = () => {
-        const img = item.querySelector('img');
-        const title = item.querySelector('figcaption strong')?.textContent || '';
-        const desc = item.querySelector('figcaption span')?.textContent || '';
-        if (!img || !lightbox) return;
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = title ? `${title} — ${desc}` : desc;
-        lightbox.hidden = false;
-        document.body.style.overflow = 'hidden';
-      };
-
-      item.addEventListener('click', openItem);
-      item.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openItem();
-        }
-      });
-    });
-
-    lightboxClose?.addEventListener('click', closeLightbox);
-    lightbox?.addEventListener('click', (event) => {
-      if (event.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && lightbox && !lightbox.hidden) {
-        closeLightbox();
-      }
-    });
-  </script>
 </body>
 </html>
