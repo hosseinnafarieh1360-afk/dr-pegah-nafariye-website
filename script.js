@@ -102,13 +102,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     4. Gallery Lightbox Modal
+     4. Gallery Lightbox Modal (with Prev/Next & Keyboard Navigation)
      ------------------------------------------------------------------------ */
   const lightbox = document.getElementById('galleryLightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+  let currentGalleryIndex = 0;
   let lastTriggerEl = null;
+
+  const showGalleryIndex = (index) => {
+    if (!lightboxImg || !lightboxCaption || galleryCards.length === 0) return;
+    const total = galleryCards.length;
+    currentGalleryIndex = ((index % total) + total) % total;
+    const card = galleryCards[currentGalleryIndex];
+    const img = card.querySelector('img');
+    if (!img) return;
+
+    const title = card.querySelector('figcaption strong')?.textContent?.trim() || '';
+    const desc = card.querySelector('figcaption span')?.textContent?.trim() || '';
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = title && desc ? `${title} — ${desc}` : title || desc;
+  };
 
   const closeLightbox = () => {
     if (!lightbox || lightbox.hidden) return;
@@ -120,19 +139,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  document.querySelectorAll('.gallery-card').forEach((card) => {
+  galleryCards.forEach((card, index) => {
     const openLightbox = () => {
-      if (!lightbox || !lightboxImg || !lightboxCaption) return;
-      const img = card.querySelector('img');
-      if (!img) return;
-
-      const title = card.querySelector('figcaption strong')?.textContent?.trim() || '';
-      const desc = card.querySelector('figcaption span')?.textContent?.trim() || '';
-
+      if (!lightbox) return;
       lastTriggerEl = card;
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt;
-      lightboxCaption.textContent = title && desc ? `${title} — ${desc}` : title || desc;
+      showGalleryIndex(index);
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
       lightboxClose?.focus();
@@ -147,6 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  lightboxPrev?.addEventListener('click', () => showGalleryIndex(currentGalleryIndex - 1));
+  lightboxNext?.addEventListener('click', () => showGalleryIndex(currentGalleryIndex + 1));
   lightboxClose?.addEventListener('click', closeLightbox);
   lightbox?.addEventListener('click', (event) => {
     if (event.target === lightbox) {
@@ -154,8 +167,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && lightbox && !lightbox.hidden) {
+    if (!lightbox || lightbox.hidden) return;
+    if (event.key === 'Escape') {
       closeLightbox();
+    } else if (event.key === 'ArrowLeft') {
+      showGalleryIndex(currentGalleryIndex + 1);
+    } else if (event.key === 'ArrowRight') {
+      showGalleryIndex(currentGalleryIndex - 1);
     }
   });
 
